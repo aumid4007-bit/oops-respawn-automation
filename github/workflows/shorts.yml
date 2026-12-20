@@ -1,0 +1,40 @@
+name: Oops Respawn Shorts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-short:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
+
+      - name: Create video
+        run: |
+          mkdir -p assets/gameplay output
+          if ! ls assets/gameplay/*.mp4 >/dev/null 2>&1; then
+            echo "Gameplay video is missing. Add an MP4 to assets/gameplay."
+            exit 0
+          fi
+          python main.py
+
+      - name: Save finished video
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oops-respawn-short
+          path: output/
+          if-no-files-found: ignore
