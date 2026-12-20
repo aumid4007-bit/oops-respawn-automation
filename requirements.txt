@@ -1,0 +1,10 @@
+moviepy==1.0.3
+praw
+gTTS
+mutagen
+numpy
+requests
+Pillow
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
